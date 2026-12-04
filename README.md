@@ -1,6 +1,10 @@
 # 🤖 Machine Learning
 
-**Exploring the world of intelligent systems, predictive modeling, and data-driven solutions.**
+**Exploring the world of Machine Learning — from data preprocessing and statistical analysis to predictive modeling, intelligent algorithms, and data-driven decision-making.**
+
+A comprehensive collection of concepts, techniques, algorithms, and practical implementations focused on understanding how machines learn from data, recognize complex patterns, uncover hidden relationships, and generate meaningful predictions.
+
+This repository explores the fundamentals of Machine Learning, covering Supervised Learning, Unsupervised Learning, Regression, Classification, Clustering, Ensemble Methods, Feature Engineering, and Model Optimization, with Python as the primary tool for experimentation and development.
 
 ## 📌 About This Repository
 
