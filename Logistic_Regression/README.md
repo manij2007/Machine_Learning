@@ -1,59 +1,164 @@
-Mani-Jafari
+# Logistic Regression – Hearing Test Classification
 
-This project implemented a Logistic Regression model to predict a binary target variable based on two main features: Age and Physical Score.
+A machine learning classification project that predicts hearing test outcomes using Logistic Regression based on age and physical score.
 
-The original dataset contained 5,000 observations. During data preprocessing and exploratory data analysis, duplicate records and invalid or suspicious observations were identified and removed, resulting in a final dataset of 3,530 observations.
+## 📌 Overview
 
-The selected features were standardized using StandardScaler, and Logistic Regression with L2 regularization was used as the classification algorithm. A Pipeline was implemented to combine preprocessing and model training, while GridSearchCV with 5-fold cross-validation was used to select the best model configuration.
+This project applies **Logistic Regression** to classify hearing test results using two input features: age and physical score.
 
-The best-performing model used the LBFGS solver.
+The objective is to identify patterns in the dataset and build a classification model capable of predicting whether an individual passes or fails the hearing test.
 
-Model Performance:
+The project follows a structured machine learning workflow, including exploratory data analysis, data cleaning, feature preparation, pipeline construction, hyperparameter optimization, and model evaluation.
 
-Test Accuracy: 92%
+## 🎯 Project Objectives
 
-Precision (Class 0): 0.93
+- Explore the relationship between age, physical score, and hearing test outcomes.
+- Analyze feature distributions and class balance.
+- Identify and handle duplicate records and selected observations.
+- Prepare input features for classification.
+- Build a Logistic Regression model using a Scikit-learn pipeline.
+- Optimize model configuration through GridSearchCV.
+- Evaluate classification performance using multiple metrics and visualizations.
 
-Recall (Class 0): 0.90
+## 📊 Dataset Overview
 
-F1-Score (Class 0): 0.91
+The project uses the **Hearing Test Dataset**, which contains information about individuals and their corresponding hearing test results.
 
-Precision (Class 1): 0.91
+| Feature | Description |
+|---|---|
+| age | Age of the individual |
+| physical_score | Physical score associated with the hearing test |
+| test_result | Hearing test outcome (Target Variable) |
 
-Recall (Class 1): 0.93
+**Dataset Information:**
 
-F1-Score (Class 1): 0.92
+- Initial Records: 5,000
+- Total Columns: 3
+- Input Features: 2
+- Target Variable: `test_result`
+- Duplicate Records: 1,470
+- Missing Values: None
 
-The model achieved an overall accuracy of approximately 92% on the unseen test data. The precision, recall, and F1-scores were also well balanced between the two classes, indicating that the model performs consistently across both target categories.
+## 🔍 Exploratory Data Analysis (EDA)
 
-The use of feature scaling and cross-validation helped create a more reliable modeling pipeline and reduced the risk of selecting a model configuration based only on a single train-test split.
+Exploratory Data Analysis was performed to understand the dataset structure, feature distributions, and relationships between variables.
 
-Overall, this project demonstrates that Logistic Regression can provide strong and interpretable binary classification performance when the selected features contain meaningful information about the target variable.
+The analysis includes:
 
-However, the model's performance is specific to this dataset and the preprocessing decisions applied during the project. Testing the final model on completely independent data and considering additional relevant features could provide a more reliable assessment of its generalization capability.
+- Dataset dimensions and column inspection.
+- Duplicate and missing value detection.
+- Statistical summaries of numerical features.
+- Class distribution analysis of the target variable.
+- Histograms for numerical feature distributions.
+- Box plots to investigate relationships between age, physical score, and test results.
+- Three-dimensional scatter plot to visualize feature relationships.
+- Correlation heatmap to examine relationships between numerical variables.
 
-Key Steps:
+## ⚙️ Data Preprocessing
 
-Data loading and inspection
+Several preprocessing operations were performed to prepare the dataset for model training.
 
-Data cleaning and duplicate removal
+1. **Duplicate Removal:** Removed 1,470 duplicate records from the original dataset.
+2. **Missing Value Inspection:** Verified that the dataset contained no missing values.
+3. **Data Type Conversion:** Converted the `age` feature to an integer data type.
+4. **Observation Filtering:** Removed records with a physical score of zero and applied additional class-specific filtering conditions based on age and physical score.
+5. **Feature and Target Separation:** Selected `age` and `physical_score` as input features and `test_result` as the target variable.
+6. **Train-Test Split:** Divided the dataset into training and testing sets using an 85/15 split.
 
-Exploratory Data Analysis (EDA)
+## 🤖 Model Development
 
-Identification and removal of invalid/suspicious observations
+A **Logistic Regression** classifier was implemented using Scikit-learn.
 
-Feature selection
+To organize preprocessing and model training into a consistent workflow, a Pipeline was constructed.
 
-Feature standardization using StandardScaler
+### Pipeline Architecture
 
-Train-test splitting
+The pipeline consists of two main stages:
 
-Logistic Regression with L2 regularization
+1. **StandardScaler:** Standardizes input features before model training.
+2. **LogisticRegression:** Performs binary classification based on the prepared features.
 
-Hyperparameter optimization using GridSearchCV
+### Model Configuration
 
-5-fold cross-validation
+| Parameter | Value |
+|---|---|
+| Algorithm | Logistic Regression |
+| Scaling Method | StandardScaler |
+| Regularization | L2 |
+| Maximum Iterations | 300,000 |
+| Random State | 101 |
+| Test Size | 15% |
+| Cross-Validation | 10-Fold |
 
-Model evaluation using Accuracy, Precision, Recall, and F1-Score
+## 🔧 Hyperparameter Optimization
 
-Final performance analysis
+GridSearchCV was used to evaluate different solver configurations and identify the most suitable option for the Logistic Regression model.
+
+**Search Configuration:**
+
+| Parameter | Value |
+|---|---|
+| Optimization Method | GridSearchCV |
+| Cross-Validation | 10-Fold |
+| Scoring Metric | Accuracy |
+| Solver Options | lbfgs, liblinear, saga |
+
+**Best Parameters:**
+
+| Parameter | Selected Value |
+|---|---|
+| Solver | `lbfgs` |
+
+The selected configuration was used to generate predictions on the test dataset.
+
+## 📈 Model Evaluation
+
+The trained model was evaluated using several classification metrics to assess its predictive performance.
+
+### Classification Report
+
+| Metric | Class 0 | Class 1 |
+|---|---:|---:|
+| Precision | 0.93 | 0.91 |
+| Recall | 0.90 | 0.93 |
+| F1-Score | 0.91 | 0.92 |
+| Support | 257 | 267 |
+
+**Overall Accuracy: 92%**
+
+### Evaluation Visualizations
+
+The following visualizations were generated to provide a deeper understanding of model performance:
+
+- **Confusion Matrix:** Evaluates correct and incorrect classifications for both classes.
+- **Precision-Recall Curve:** Illustrates the relationship between precision and recall across different classification thresholds.
+- **ROC Curve:** Visualizes the model's ability to distinguish between the two target classes.
+
+## 🛠️ Technologies & Libraries
+
+| Technology | Purpose |
+|---|---|
+| Python | Programming Language |
+| Pandas | Data Manipulation |
+| NumPy | Numerical Computing |
+| Matplotlib | Data Visualization |
+| Seaborn | Statistical Visualization |
+| Scikit-learn | Preprocessing, Pipeline, Model Training, Optimization & Evaluation |
+| Jupyter Notebook | Development Environment |
+
+## 💡 Key Takeaways
+
+- Logistic Regression provides an effective approach for binary classification problems.
+- Age and physical score are used as the primary predictors of hearing test outcomes.
+- StandardScaler helps standardize the input features before classification.
+- Pipeline provides a structured approach to combining preprocessing and model training.
+- GridSearchCV helps identify a suitable solver through cross-validation.
+- The final model achieved 92% accuracy on the test dataset.
+
+## 🏁 Conclusion
+
+This project demonstrates the application of Logistic Regression to a binary classification problem involving hearing test outcomes.
+
+By combining exploratory data analysis, data preprocessing, feature scaling, pipeline construction, and hyperparameter optimization, the model achieved an overall accuracy of 92%.
+
+The project highlights the importance of preprocessing, model configuration, and evaluation techniques in developing reliable machine learning classification models.
