@@ -1,61 +1,175 @@
-Mani-Jafari
+# Support Vector Regression – Concrete Compressive Strength Prediction
 
-This project implemented a Support Vector Regressor (SVR) to predict the compressive strength of concrete based on its material composition and fresh concrete properties.
+A machine learning regression project that predicts the 28-day compressive strength of concrete using Support Vector Regression (SVR).
 
-The dataset contained 103 observations and 10 numerical features. The input features included Cement, Slag, Fly Ash, Water, Superplasticizer (SP), Coarse Aggregate, Fine Aggregate, Slump, and Flow. The target variable was Compressive Strength.
+## 📌 Overview
 
-During the initial data inspection, no duplicate records or missing values were found. All features and the target variable were numerical and stored as floating-point values.
+This project applies **Support Vector Regression (SVR)** to predict concrete compressive strength based on the composition and properties of concrete mixtures.
 
-Exploratory Data Analysis (EDA) was performed using descriptive statistics, feature distributions, correlation analysis, and scatter plots to investigate the relationships between the input variables and compressive strength.
+The model uses nine input features, including cement, slag, fly ash, water, and aggregate quantities, to estimate the compressive strength of concrete after 28 days.
 
-The dataset was divided into training and testing sets using a fixed test size of 18 observations and a random state of 101.
+The project follows a structured machine learning workflow, covering exploratory data analysis, feature preparation, pipeline construction, hyperparameter optimization, and model evaluation.
 
-Because Support Vector Regression is sensitive to the scale of the input features, StandardScaler was applied as part of a Pipeline. This ensured that feature scaling was performed consistently during both training and prediction.
+## 🎯 Project Objectives
 
-GridSearchCV with 5-fold cross-validation was used to search for the best SVR configuration. The model was optimized using negative mean squared error as the scoring metric.
+- Analyze the relationship between concrete mixture components and compressive strength.
+- Explore feature distributions and correlations.
+- Investigate the influence of cement and fly ash on concrete strength.
+- Prepare input features for regression modeling.
+- Implement Support Vector Regression using Scikit-learn.
+- Apply feature scaling through a machine learning pipeline.
+- Optimize model hyperparameters using GridSearchCV.
+- Evaluate predictive performance using regression metrics.
 
-The best-performing configuration was:
+## 📊 Dataset Overview
 
-* Kernel = linear
-* C = 10.0
-* Gamma = scale
-* Degree = 2
-* Epsilon = 2
+The project uses the **Cement Slump Dataset**, containing concrete mixture information and corresponding experimental measurements.
 
-Model Performance:
+| Feature | Description |
+|---|---|
+| Cement | Cement quantity |
+| Slag | Slag quantity |
+| Fly_ash | Fly ash quantity |
+| Water | Water quantity |
+| SP | Superplasticizer quantity |
+| Coarse_aggr | Coarse aggregate quantity |
+| Fine_aggr | Fine aggregate quantity |
+| Slump | Concrete slump measurement |
+| Flow | Concrete flow measurement |
+| Compressive_strength | 28-day compressive strength (Target Variable) |
 
-* MAE: 1.6930
-* MSE: 4.7890
-* RMSE: 2.1884
-* R² Score: 0.9329
+**Dataset Information:**
 
-The model achieved an R² score of approximately 93.29%, indicating that the SVR model explains a large proportion of the variation in concrete compressive strength within the test set.
+- Total Records: 103
+- Total Columns: 10
+- Input Features: 9
+- Target Variable: `Compressive_strength`
+- Missing Values: None
+- Duplicate Records: None
 
-The Mean Absolute Error of approximately 1.69 indicates that the model's predictions differ from the actual compressive strength values by about 1.69 units on average. The RMSE of approximately 2.19 indicates that larger prediction errors have a somewhat greater impact on the overall error measurement.
+## 🔍 Exploratory Data Analysis (EDA)
 
-The Actual vs. Predicted plot shows a strong agreement between the predicted and actual compressive strength values, while the residual distribution provides additional insight into the model's prediction errors.
+Exploratory Data Analysis was performed to understand the dataset structure, feature distributions, and relationships between concrete properties and compressive strength.
 
-Overall, this project demonstrates that Support Vector Regression can be an effective approach for predicting continuous engineering properties when the input features have been properly scaled and the model hyperparameters are optimized using cross-validation.
+The analysis includes:
 
-The use of a Pipeline combined with GridSearchCV provided a structured and reliable workflow for preprocessing, model selection, and training.
+- Dataset dimensions and column inspection.
+- Missing value and duplicate record detection.
+- Statistical summaries of numerical features.
+- Distribution analysis of compressive strength.
+- Distribution analysis of cement, slag, and fly ash.
+- Correlation heatmap to investigate relationships between numerical features.
+- Scatter plots examining the relationship between cement, fly ash, and compressive strength.
 
-However, the dataset is relatively small, with only 103 observations, and the test set contains just 18 observations. Therefore, the reported performance may be sensitive to the particular train-test split. Using repeated cross-validation or evaluating the model on an independent dataset would provide a more robust estimate of its generalization performance.
+## ⚙️ Data Preprocessing
 
-Key Steps:
+The following preparation steps were performed before model training:
 
-1. Data loading and inspection
-2. Dataset structure and statistical analysis
-3. Duplicate and missing-value checking
-4. Exploratory Data Analysis (EDA)
-5. Correlation and relationship analysis
-6. Feature-target separation
-7. Train-test splitting
-8. Feature standardization using StandardScaler
-9. SVR Pipeline creation
-10. Hyperparameter optimization using GridSearchCV
-11. 5-fold cross-validation
-12. Model prediction
-13. Evaluation using MAE, MSE, RMSE, and R²
-14. Actual vs. Predicted analysis
-15. Residual analysis
+1. **Column Renaming:** Standardized column names to make them easier to reference throughout the project.
+2. **Data Quality Inspection:** Checked the dataset for missing values and duplicate records.
+3. **Feature and Target Separation:** Selected nine concrete mixture features as input variables and `Compressive_strength` as the target.
+4. **Train-Test Split:** Divided the dataset into training and testing sets using an 82/18 split.
 
+No additional data cleaning or record removal was performed.
+
+## 🤖 Model Development
+
+A **Support Vector Regressor (SVR)** was implemented using Scikit-learn.
+
+To organize feature scaling and model training into a consistent workflow, a Pipeline was constructed.
+
+### Pipeline Architecture
+
+The pipeline consists of two main stages:
+
+1. **StandardScaler:** Standardizes input features before model training.
+2. **SVR:** Learns the relationship between concrete mixture properties and compressive strength.
+
+### Model Configuration
+
+| Parameter | Value |
+|---|---|
+| Algorithm | Support Vector Regression |
+| Scaling Method | StandardScaler |
+| Train-Test Split | 82% / 18% |
+| Random State | 101 |
+| Cross-Validation | 10-Fold |
+| Optimization Method | GridSearchCV |
+| Scoring Metric | Negative Mean Squared Error |
+
+## 🔧 Hyperparameter Optimization
+
+GridSearchCV was used to evaluate different SVR configurations and identify the most suitable combination of hyperparameters.
+
+The search explored the following parameters:
+
+| Parameter | Tested Values |
+|---|---|
+| Kernel | linear, rbf, poly |
+| C | 0.001, 0.01, 0.1, 0.5, 1.0, 10.0 |
+| Gamma | scale, auto |
+| Degree | 2, 3, 4 |
+| Epsilon | 0, 0.01, 0.1, 0.5, 1, 2 |
+
+**Best Parameters:**
+
+| Parameter | Selected Value |
+|---|---|
+| Kernel | `linear` |
+| C | `10.0` |
+| Gamma | `scale` |
+| Degree | `2` |
+| Epsilon | `2` |
+
+The best configuration was selected using 10-fold cross-validation with negative mean squared error as the scoring metric.
+
+## 📈 Model Evaluation
+
+The optimized SVR model was evaluated on the test dataset using four standard regression metrics.
+
+### Performance Results
+
+| Evaluation Metric | Score |
+|---|---:|
+| Mean Absolute Error (MAE) | 1.7143 |
+| Mean Squared Error (MSE) | 4.8682 |
+| Root Mean Squared Error (RMSE) | 2.2064 |
+| R² Score | **0.9284** |
+
+The model achieved an R² score of approximately **92.84%** on the test dataset, demonstrating a strong ability to predict concrete compressive strength.
+
+### Evaluation Visualizations
+
+The following visualizations were generated to examine model performance:
+
+- **Actual vs. Predicted:** Compares actual compressive strength values with model predictions, using a reference line to represent perfect predictions.
+- **Residual Distribution:** Examines the distribution of prediction errors to understand the model's prediction behavior.
+
+## 🛠️ Technologies & Libraries
+
+| Technology | Purpose |
+|---|---|
+| Python | Programming Language |
+| Pandas | Data Manipulation |
+| NumPy | Numerical Computing |
+| Matplotlib | Data Visualization |
+| Seaborn | Statistical Visualization |
+| Scikit-learn | SVR, Pipeline, StandardScaler, GridSearchCV & Model Evaluation |
+| Jupyter Notebook | Development Environment |
+
+## 💡 Key Takeaways
+
+- Support Vector Regression can effectively model relationships between concrete mixture properties and compressive strength.
+- Feature scaling is an important part of preparing numerical features for SVR.
+- Pipeline provides a structured approach to combining preprocessing and model training.
+- GridSearchCV helps identify suitable hyperparameters through cross-validation.
+- The optimized model achieved an R² score of 0.9284 on the test dataset.
+- Actual-versus-predicted and residual distribution plots provide additional insight into prediction performance.
+
+## 🏁 Conclusion
+
+This project demonstrates the application of Support Vector Regression to a concrete compressive strength prediction problem.
+
+By combining exploratory data analysis, feature scaling, pipeline construction, and hyperparameter optimization, the model achieved an R² score of approximately 92.84%.
+
+The project highlights how machine learning regression techniques can be used to estimate concrete properties from mixture composition and experimental measurements.
