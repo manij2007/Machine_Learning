@@ -1,102 +1,268 @@
-Mani-Jafari
+# 🚗 XGBoost Regression
 
-This project implemented an XGBoost Regressor to predict used car selling prices based on vehicle characteristics and market-related features.
+### Analyzing Vehicle Data. Optimizing Models. Predicting Car Prices.
 
-The original dataset contained 301 observations and 9 columns. During data inspection, 2 duplicate records were identified and removed, resulting in 299 observations. 
+Welcome to **XGBoost_Regressor** — a Machine Learning project focused on predicting used car selling prices using the XGBoost Regression algorithm.
 
-No missing values were found.
+This project explores how different vehicle characteristics, including car age, present market price, kilometers driven, fuel type, seller type, transmission, and previous ownership, influence the final selling price.
 
-The `Car_Name` feature was removed because it contains many unique categorical values and was not used as a predictive feature. The `Year` feature was transformed into 
+Using Python and Scikit-learn, combined with the XGBoost framework, the project implements a complete regression workflow, including data exploration, preprocessing, feature engineering, model training, hyperparameter optimization, and performance evaluation.
 
-`Age` to represent the age of each vehicle more directly.
+The main objective is to develop an accurate predictive model capable of estimating used car prices based on their specifications and characteristics.
 
-Exploratory Data Analysis was performed using descriptive statistics, distributions, histograms, and a correlation heatmap. An extreme observation with a selling price 
+---
 
-above 30 was also removed during the data cleaning process.
+## 🎯 Project Objectives
 
-For preprocessing, the categorical features `Seller_Type` and `Transmission` were encoded using LabelEncoder, while the remaining categorical features were converted 
+The primary objectives of this project are to:
 
-using one-hot encoding.
+- Explore the relationship between vehicle characteristics and selling prices.
+- Perform Exploratory Data Analysis (EDA) to understand the dataset.
+- Identify patterns, distributions, and correlations between features.
+- Clean the dataset by removing duplicate records.
+- Engineer a new feature representing vehicle age.
+- Encode categorical variables into numerical representations.
+- Prepare training and testing datasets.
+- Implement an XGBoost Regression model.
+- Optimize model hyperparameters using RandomizedSearchCV.
+- Evaluate predictive performance using regression metrics.
+- Analyze actual versus predicted prices and residual distributions.
 
-The target variable was `Selling_Price`, and the dataset was divided into training and testing sets using an 80/20 split with a fixed random state.
+---
 
-An XGBoost Regressor with the `reg:squarederror` objective was used for prediction. RandomizedSearchCV with 5-fold cross-validation and 10 random parameter 
+## 📊 Dataset Overview
 
-combinations was applied to search for an effective set of hyperparameters.
+The project uses the **Car Dataset**, which contains information about used vehicles, their specifications, and their selling prices.
 
-The best-performing configuration was:
+### Dataset Summary
 
-* n_estimators = 118
+| Attribute | Value |
+|---|---:|
+| Original Records | 301 |
+| Duplicate Records Removed | 2 |
+| Records After Cleaning | 299 |
+| Columns | 9 |
+| Input Features | 7 |
+| Target Variable | 1 |
 
-* gamma = 0.0366
+*Note: The final modeling dataset contains fewer records after removing duplicate entries and high selling-price observations.*
 
-* learning_rate = 0.2779
+### Dataset Features
 
-* max_depth = 3
+| Feature | Description |
+|---|---|
+| Car_Name | Name or model of the vehicle |
+| Year | Manufacturing year |
+| Age | Vehicle age derived from manufacturing year |
+| Selling_Price | Actual selling price of the vehicle |
+| Present_Price | Current market price of the vehicle |
+| Kms_Driven | Total kilometers driven |
+| Fuel_Type | Vehicle fuel category |
+| Seller_Type | Type of seller |
+| Transmission | Transmission type |
+| Owner | Number of previous owners |
 
-* subsample = 0.6143
+**Target Variable:** `Selling_Price`
 
-Model Performance:
+---
 
-* MAE: 0.4231
+## 🔍 Exploratory Data Analysis (EDA)
 
-* MSE: 0.4935
+Exploratory Data Analysis was performed to understand the dataset's structure, distributions, and relationships between vehicle characteristics.
 
-* RMSE: 0.7025
+The analysis includes:
 
-* R² Score: 0.9581
+- Dataset dimensions and column inspection.
+- Duplicate record identification and removal.
+- Missing value detection.
+- Data types and statistical summaries.
+- Numerical and categorical feature analysis.
+- Selling price distribution analysis.
+- Identification and removal of high-price observations.
+- Feature correlation analysis.
 
-The model achieved an R² score of approximately 95.81%, indicating that the model explains a large proportion of the variation in used car selling prices within the 
+### Visualizations
 
-test set.
+- 📊 Selling Price Distribution
+- 📈 Numerical Feature Histograms
+- 🔥 Feature Correlation Heatmap
 
-The MAE of approximately 0.42 indicates that the model's predictions were, on average, relatively close to the actual selling prices. The RMSE of approximately 0.70 
+These visualizations help identify important patterns, understand feature relationships, and gain insights into the factors associated with used car prices.
 
-also indicates that the prediction errors remained relatively low, although larger errors have a greater influence on this metric.
+---
 
-The Actual vs. Predicted plot shows that most predictions are relatively close to the ideal prediction line. Residual analysis was also performed to examine the 
+## ⚙️ Data Preprocessing & Feature Engineering
 
-distribution of prediction errors and provide additional insight into the model's behavior.
+Several preprocessing and feature engineering steps were implemented to prepare the dataset for model development.
 
-Overall, this project demonstrates the effectiveness of XGBoost for regression problems involving both numerical and categorical features. The combination of gradient 
+**1. Data Cleaning**
 
-boosting and hyperparameter optimization resulted in strong predictive performance on the available test data.
+- Identified and removed 2 duplicate records.
+- Checked the dataset for missing values.
+- Removed the `Car_Name` column.
+- Excluded observations with Selling_Price greater than 30.
 
-However, the model's performance is specific to the selected dataset and train-test split. Additional validation, such as repeated cross-validation or evaluation on an 
+**2. Feature Engineering**
 
-independent dataset, could provide a more reliable estimate of the model's generalization capability.
+Created a new feature called `Age` using the following formula:
 
-Key Steps:
+`Age = 2025 - Year`
 
-1. Data loading and inspection
+This feature represents the vehicle's age instead of relying directly on its manufacturing year.
 
-2. Duplicate and missing-value checking
+**3. Categorical Encoding**
 
-3. Removal of the `Car_Name` feature
+- Applied `LabelEncoder` to `Seller_Type`.
+- Applied `LabelEncoder` to `Transmission`.
+- Used `Pandas get_dummies()` to encode the remaining categorical features.
 
-4. Transformation of `Year` into `Age`
+**4. Feature & Target Separation**
 
-5. Exploratory Data Analysis (EDA)
+- **Features (X):** Vehicle characteristics.
+- **Target (y):** Selling Price.
 
-6. Outlier/data cleaning
+**5. Train-Test Split**
 
-7. Categorical feature encoding
+The dataset was divided into training and testing subsets.
 
-8. One-hot encoding
+| Parameter | Value |
+|---|---|
+| Training Set | 80% |
+| Testing Set | 20% |
+| Random State | 101 |
 
-9. Feature-target separation
+---
 
-10. Train-test splitting
+## 🤖 Model Development
 
-11. XGBoost Regressor implementation
+### XGBoost Regression
 
-12. Hyperparameter optimization using RandomizedSearchCV
+XGBoost (Extreme Gradient Boosting) is an optimized gradient boosting algorithm based on decision trees.
 
-13. 5-fold cross-validation
+It builds an ensemble of sequential trees, where each new tree attempts to improve the predictions of the existing model.
 
-14. Prediction on the test set
+In this project, XGBoost Regression is used to capture complex relationships between vehicle characteristics and their selling prices.
 
-15. Evaluation using MAE, MSE, RMSE, and R²
-16. Actual vs Predicted analysis
+**Model Configuration:**
 
-17. Residual analysis
+| Parameter | Value |
+|---|---|
+| Algorithm | XGBoost Regressor |
+| Objective | reg:squarederror |
+| Framework | XGBoost |
+| Optimization | RandomizedSearchCV |
+| Cross-Validation | 5-Fold |
+| Search Iterations | 10 |
+| Random State | 101 |
+
+---
+
+## 🔧 Hyperparameter Optimization
+
+To improve model performance, `RandomizedSearchCV` was used to explore different hyperparameter combinations.
+
+### Search Space
+
+| Hyperparameter | Search Range |
+|---|---|
+| n_estimators | 100 – 149 |
+| gamma | 0.00 – 0.05 |
+| learning_rate | 0.03 – 0.33 |
+| max_depth | 2 – 5 |
+| subsample | 0.40 – 1.00 |
+
+### Best Parameters
+
+The following hyperparameters were selected during the optimization process:
+
+| Hyperparameter | Best Value |
+|---|---:|
+| n_estimators | 118 |
+| gamma | 0.0366 |
+| learning_rate | 0.2779 |
+| max_depth | 3 |
+| subsample | 0.6143 |
+
+The optimization process uses negative Mean Squared Error as its scoring metric to identify promising parameter configurations.
+
+---
+
+## 📈 Model Evaluation
+
+The optimized XGBoost model was evaluated using four standard regression metrics.
+
+### Evaluation Results
+
+| Metric | Result |
+|---|---:|
+| MAE | 0.4231 |
+| MSE | 0.4935 |
+| RMSE | 0.7025 |
+| R² Score | 0.9581 |
+
+### Understanding the Metrics
+
+- **MAE (Mean Absolute Error):** Measures the average absolute difference between actual and predicted selling prices.
+- **MSE (Mean Squared Error):** Measures the average squared prediction error.
+- **RMSE (Root Mean Squared Error):** Represents the typical prediction error magnitude in the target variable's scale.
+- **R² Score:** Measures how much of the variation in selling prices is explained by the model.
+
+### Performance Visualization
+
+The project includes two important evaluation visualizations:
+
+**1. Actual vs. Predicted Prices**
+
+A scatter plot comparing actual selling prices against predicted values, with a reference line representing perfect predictions.
+
+**2. Residual Distribution**
+
+A histogram with a KDE curve to examine the distribution of prediction errors and understand the model's residual behavior.
+
+---
+
+## 🛠️ Technologies & Libraries
+
+| Technology | Purpose |
+|---|---|
+| 🐍 Python | Main programming language |
+| 🐼 Pandas | Data manipulation and analysis |
+| 🧮 NumPy | Numerical computing |
+| 📊 Matplotlib | Data visualization |
+| 🎨 Seaborn | Statistical data visualization |
+| 🤖 Scikit-learn | Data preprocessing, model selection, and evaluation |
+| 🚀 XGBoost | Gradient boosting regression |
+| 📐 SciPy | Hyperparameter search distributions |
+| 📓 Jupyter Notebook | Interactive development environment |
+
+---
+
+## 📌 Key Takeaways
+
+This project demonstrates the application of gradient boosting techniques to a real-world vehicle price prediction problem.
+
+Key highlights include:
+
+- Successfully cleaned and prepared the vehicle dataset.
+- Created a new vehicle age feature through feature engineering.
+- Explored relationships between vehicle specifications and selling prices.
+- Implemented an XGBoost Regression model.
+- Applied 5-fold cross-validation through RandomizedSearchCV.
+- Optimized five important model hyperparameters.
+- Achieved an R² Score of approximately 95.81%.
+- Obtained an RMSE of approximately 0.70.
+- Evaluated prediction performance through actual-versus-predicted and residual visualizations.
+
+The results indicate that the optimized model explains approximately 95.81% of the variation in selling prices on the test dataset.
+
+---
+
+## 🚀 Conclusion
+
+This project provides practical experience in applying XGBoost Regression to a structured real-world prediction problem.
+
+By combining exploratory data analysis, feature engineering, categorical encoding, hyperparameter optimization, and model evaluation, it demonstrates an end-to-end Machine Learning workflow.
+
+It also highlights the effectiveness of gradient boosting algorithms in modeling complex relationships within structured datasets.
+
+**Analyze the Market. Optimize the Model. Predict with Precision.**
